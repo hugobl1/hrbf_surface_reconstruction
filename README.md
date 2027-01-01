@@ -133,7 +133,8 @@ c830190f8494747c0153ca535d13bd8f555dc8990c547149409ce149cdfd2f26  hermite_dtu_v1
 2f31fbfb7e555bc1f485015d1adc616fecf3d3e87645198d47fe621c5d14dde5  nerf_synthetic.zip
 ```
 
-The datasets are distributed separately. Follow the source projects' terms
+The datasets are distributed separately. See [dataset credits](THIRD_PARTY_NOTICES.md#datasets)
+for sources and references. Follow the source projects' terms
 and citation instructions, including the [BlendedMVS license](https://github.com/YoYo000/BlendedMVS#license)
 and [Tanks and Temples terms](https://www.tanksandtemples.org/license/).
 
