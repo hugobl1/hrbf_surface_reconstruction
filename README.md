@@ -201,6 +201,9 @@ checkpoints in `models/`. Evaluation writes images and metrics to
 its results. See the [output layout](docs/command_line.md#outputs) and
 [configuration guide](docs/configuration.md).
 
+The first LPIPS evaluation requires internet access to download the VGG16
+and LPIPS weights (about 528 MiB in total).
+
 For a [custom COLMAP scene](docs/command_line.md#custom-colmap-scenes), use
 a `PINHOLE` or `SIMPLE_PINHOLE` camera and set `scene.source_path` to the scene
 directory containing `images/` and `sparse/0/`.
