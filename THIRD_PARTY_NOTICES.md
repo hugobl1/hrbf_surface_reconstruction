@@ -103,6 +103,17 @@ precision and recall are zero. The per-scene thresholds are unchanged.
 
 Upstream project: <https://github.com/isl-org/TanksAndTemples>
 
+## Datasets
+
+The datasets are distributed separately under their respective terms.
+
+| Dataset | Reference | Data used in this project |
+|---|---|---|
+| [BlendedMVS](https://github.com/YoYo000/BlendedMVS) | Yao et al., CVPR 2020 | IDR-style preparation from [Fast Dipole Sums](https://github.com/cmu-ci-lab/fast_dipole_sums). Source data licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| [DTU](https://roboimagedata.compute.dtu.dk/?page_id=36) | Jensen et al., CVPR 2014 | IDR-style preparation from Fast Dipole Sums and official DTU evaluation data. |
+| [Tanks and Temples](https://www.tanksandtemples.org/) | Knapitsch et al., ACM TOG 2017 | Six training scenes with COLMAP initialization clouds and evaluation files. See the [dataset terms](https://www.tanksandtemples.org/license/). |
+| [NeRF Synthetic](https://www.matthewtancik.com/nerf) | Mildenhall et al., ECCV 2020 | Synthetic scenes and initialization point clouds from the [RayGauss](https://github.com/hugobl1/ray_gauss) archive. |
+
 ## Other externally installed dependencies
 
 Python, CUDA, OptiX, and system dependencies installed separately retain their
