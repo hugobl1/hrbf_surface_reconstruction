@@ -1,0 +1,248 @@
+# Tanks and Temples configuration aligned with the PGSR data protocol.
+scene:
+  source_path: "./dataset/tanks_and_temples/tnt/Ignatius"
+  images: "images"
+  data_device: "cuda"
+  white_background: false
+  eval: false
+
+  load_allres: True
+  resolution: -1
+  # PGSR trains Tanks and Temples at half resolution (-r 2).
+  train_resolution_radii: [2.0]
+  test_resolution_radii: [2.0]
+
+pointcloud:
+  radiance_mode: "coupled"
+  data_type: "float32"
+  init_method: "ply"
+  pth:
+    model_folder: null
+    iter: null
+  rg_ply:
+    path: null
+  ply: # if init_method is ply
+    ply_name: "./Ignatius_COLMAP_phase3_2m_full.ply"
+    sh_nb: 1 # number of sh fields to use
+    sg_nb: 0 # number of sg fields to use
+    global_scale: 0.0
+    # Keep the complete input cloud. Dataset-specific visibility filtering, if
+    # desired, must be performed explicitly during preprocessing.
+    bounding_sphere: -1.0
+    initial_radius_scale: 1.0
+    initial_radius_mode: "rms"
+    initial_radius_neighbors: 3
+    max_points: 5000000
+    init_solver: "local_hrbf"
+    closed_form_eta: 0.5 # Used only with init_solver: closed_form
+    hrbf_init:
+      k_neighbors: 24
+      regularization: 0.0001
+      value_weight: 1.0
+      normal_weight: 1.0
+      max_iter: 200
+      atol: 0.000001
+      btol: 0.000001
+      factor_b_nonnegative: true
+      max_global_points: 1000000
+      chunk_size: 50000
+    n_rnd_pts: 1000 #if path doesn't exist then generate random pointcloud for Blender Dataset
+
+
+training:
+  seed: 20260711
+  hard_gaussian_support_3r: true
+  checkpoint: 0
+  checkpoint_folder: null
+  live_viewer_save_interval: 30000
+  live_viewer_keep_checkpoints: 1
+  live_metrics_interval: 0
+  max_prim_slice: 1024
+  n_iters: 30000
+  skip_final_eval: true
+
+  unlock_color_features: true
+  limit_degree_tot: 3
+  limit_degree_sh : 2
+  unlock_freq: 2000
+
+  # Keep the HRBF support population fixed, as in the selected Hotdog setup.
+  densify_until_iter: 0
+  densify_from_iter: 500
+  densification_interval: 500
+  densify_grad_threshold: 0.00015
+
+  lambda_iso: 0.0
+  hrbf_l2_weights: null # [lambda_alpha, lambda_beta] for Eq. 18 instead of factor penalties
+  lambda_reg_weights: 0.0003654121302646144
+  lambda_reg_factor_b: null # defaults to lambda_reg_weights * 1e-2
+  lambda_reg_factor_a: null # defaults to lambda_reg_weights * 1e-3
+  lambda_entropy_loss: 0.0
+
+  # Selected multi-view same-sheet geometry prior.
+  geometry_regularization:
+    enabled: true
+    name: "tangent_curvature_variation"
+    tangent_weight: 0.20
+    curvature_variation_weight: 0.0025
+    tangent_offset_scales: [1.0, 2.0]
+    curvature_variation_scales: [2.0, 4.0]
+    fairness_scale: 0.10
+    robust_angle_degrees: 20.0
+    max_cached_roots: 512
+    roots_per_iteration: 256
+    auxiliary_roots: 192
+    support_neighbors: 96
+    start_iteration: 0
+    warmup_iterations: 1000
+    root_refresh_interval: 125
+    diagnostic_interval: 50
+    random_seed: 20261411
+    auxiliary_seed: 20264012
+    field_backend: "compiled"
+    branch_backend: "compiled"
+    root_backend: "optix"
+    root_views_per_refresh: 4
+    root_rays_per_view: 2048
+
+  # Kept separate from the selected geometry prior until it is evaluated on T&T.
+  surface_growing:
+    enabled: false
+    strategy: "rendered"
+    from_iter: 500
+    until_iter: 5000
+    interval: 500
+    num_cameras: 1
+    n_rays: 2048
+    max_support_points_per_grow: 100000
+    max_candidates: 1024
+    max_new_points: 512
+    max_reference_points: 100000
+    distance_threshold: 0.03
+    max_distance_threshold: 0.2
+    opacity_threshold: 0.5
+    ray_selection: "random"
+    hit_radius_factor: 3.0
+    k_neighbors: 8
+    chunk_size: 128
+    distance_chunk_size: 128
+    exact_recheck: false
+    initialization: "interpolate"
+    zero_constraint_blend: 1.0
+    max_radius_growth_factor: 0.0 # <= 0 disables the grown-support-only cap
+    anchor_sample_count: 100000
+    anchor_min_photometric_error: 0.05
+    anchor_opacity_weight: 1.0
+    anchor_consensus_views: 1
+    anchor_min_relative_depth_gap: 0.001
+    anchor_root_tolerance: 0.001
+    anchor_accept_missing_root: true
+
+  monitor_iterations: []
+  monitor_num_views: 4
+  checkpoint_interval: 0
+  save_initial_checkpoint: false
+
+  jitter: 0
+  rnd_sample: 0
+  supersampling_x: 1
+  supersampling_y: 1
+
+  normalize_normal: true
+  normalize_lobe_axis: false
+  optimization:
+    global_scale:
+      scheduler: true
+      init_lr: 0.058773765387921784
+      final_lr: 0.0048868665680148506
+      decay_step: 12500
+      delay_step: 0
+      donotuse_steps: 0
+    factor_a:
+      scheduler: false
+      init_lr: 0.0001
+      final_lr: 0.0001
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    factor_b:
+      scheduler: true
+      init_lr: 0.21987693131472216
+      final_lr: 0.003092801819426493
+      decay_step: 12500
+      delay_step: 0
+      donotuse_steps: 0
+    rgb:
+      scheduler: false
+      init_lr: 0.0007672477490089877
+      final_lr: 0.0007672477490089877
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    sh:
+      scheduler: false
+      init_lr: 0.001956490574787112
+      final_lr: 0.001956490574787112
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    position:
+      scheduler: true
+      init_lr: 1.0259827141704507e-06
+      final_lr: 3.5341739410405634e-08
+      decay_step: 12500
+      delay_step: 0
+      donotuse_steps: 0
+    scale:
+      scheduler: false
+      init_lr: 0.001009891960011545
+      final_lr: 0.001009891960011545
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    normal:
+      scheduler: false
+      init_lr: 0.00014841556692592756
+      final_lr: 0.00014841556692592756
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    sph_gauss_features:
+      scheduler: false
+      init_lr: 0.0001503480143785021
+      final_lr: 0.0001503480143785021
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    bandwidth_sharpness:
+      scheduler: false
+      init_lr: 0.0022798729862624
+      final_lr: 0.0022798729862624
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+    lobe_axis:
+      scheduler: false
+      init_lr: 0.001048139338629637
+      final_lr: 0.001048139338629637
+      decay_step: 0
+      delay_step: 0
+      donotuse_steps: 0
+  use_random_background: false
+  # Optional learned background. Disabled by default for every dataset.
+  use_neural_background: false
+  neural_background_type: "outside_tcnn"
+  neural_background_lr: 0.003
+  neural_background_resolution: 64
+  neural_background_n_samples: 8
+  neural_background_outside_radius: 1.0
+  neural_background_outside_depth: 4.0
+  use_prunning: false
+  use_prunning_alpha: false
+  max_scale: -1.0
+
+
+save:
+  models: "models"
+  screenshots: "train_results/screenshots"
+  metrics: "train_results/metrics"
