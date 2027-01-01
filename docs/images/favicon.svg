@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 46">
+  <rect width="46" height="46" rx="10" fill="#006a68"/>
+  <g transform="translate(3 5)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round">
+    <path id="curve" d="M1 22C13 22 12 3 21 3S29 22 39 22"/>
+    <use href="#curve" y="6"/>
+    <use href="#curve" y="12"/>
+  </g>
+</svg>

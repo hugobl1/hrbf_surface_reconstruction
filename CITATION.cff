@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code in your research, please cite the CVPR 2026 paper below."
+type: software
+title: Hermite Radial Basis Function for Surface Reconstruction via Differentiable Rendering
+authors:
+  - family-names: Blanc
+    given-names: Hugo
+repository-code: https://github.com/hugobl1/hrbf_surface_reconstruction
+preferred-citation:
+  type: conference-paper
+  title: Hermite Radial Basis Function for Surface Reconstruction via Differentiable Rendering
+  authors:
+    - family-names: Blanc
+      given-names: Hugo
+    - family-names: Deschaud
+      given-names: Jean-Emmanuel
+    - family-names: Paljic
+      given-names: Alexis
+  collection-title: 2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+  year: 2026
+  month: 6
+  start: 15313
+  end: 15323
+  doi: 10.1109/CVPR54509.2026.01436
