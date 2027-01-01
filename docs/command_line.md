@@ -32,6 +32,19 @@ starting CUDA or creating output. Add `--viewer` for live visualization;
 update cadence. The configuration schema and override rules are described in
 [configuration.md](configuration.md).
 
+### Resume training
+
+To continue the Hotdog run above from iteration 10,000 to 15,000, use a new
+output directory. `training.n_iters` sets the total number of iterations.
+
+```bash
+python main_train.py \
+  -config configs/nerf_synthetic.yml \
+  --save_dir custom_hotdog_resumed \
+  --arg_names training.checkpoint training.checkpoint_folder training.n_iters training.skip_final_eval \
+  --arg_values 10000 output/custom_hotdog/models 15000 true
+```
+
 ## Test
 
 `main_test.py` renders held-out views and writes images and photometric metrics
