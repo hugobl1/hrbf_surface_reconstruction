@@ -1,0 +1,30 @@
+name: hermite_reconstruction
+
+channels:
+  # The versioned NVIDIA label prevents the solver from mixing CUDA 13
+  # libraries into this CUDA 12.4 environment.
+  - nvidia/label/cuda-12.4.1
+  - conda-forge
+
+dependencies:
+  # Reference platform: Ubuntu 22.04 LTS, Python 3.10, CUDA 12.4.
+  - python=3.10
+  - pip=24.2
+  # tiny-cuda-nn v2.0 still imports pkg_resources during its build.
+  - setuptools=75.1
+  - wheel
+  - packaging
+  - ninja
+  - cmake
+  # CUDA 12.4 supports host GCC up to version 13.
+  - cxx-compiler=1.10
+  - gcc_linux-64=13
+  - gxx_linux-64=13
+  - numpy=1.23.5
+  - cuda-toolkit=12.4.1
+  # OptiX NVRTC compilation needs these development headers at runtime.
+  - cuda-cudart-dev=12.4.127
+  - cuda-nvrtc-dev=12.4.127
+
+# PyTorch, Python packages and local CUDA extensions are installed by
+# scripts/setup_env.sh so their custom indexes and build flags are explicit.
