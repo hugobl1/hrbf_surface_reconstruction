@@ -1,0 +1,88 @@
+/output
+.tools/
+.conda/
+media/
+test_cam_path/
+train_results/
+dataset/
+/public_data/
+/point_cloud_data/
+/dtu_eval_data/
+/dtu_data.zip
+/dtu_pcd.zip
+/bmvs_data.zip
+/bmvs_pcd.zip
+/hermite_dtu_v1.tar.zst
+/hermite_bmvs_v1.tar.zst
+
+# Local credentials and environment overrides
+/.aws/
+.env
+.env.*
+!.env.example
+
+# Local publication audit and manuscript copies
+/.local-audit/
+/*Hermite_Radial_Basis*paper.pdf
+/*Hermite_Radial_Basis*Supplementary Material.pdf
+
+# Local ablation campaigns and their generated evidence are not published.
+experiments/
+
+# Generated experiment artifacts
+experiments/**/runs/
+experiments/**/evidence/
+experiments/**/viewer_models/
+
+# Local training outputs from the central regularization validation
+/experiments/central_regularization_validation/
+
+__pycache__/
+*.py[cod]
+
+# Native and Python build artifacts
+**/build/
+**/dist/
+**/*.egg-info/
+*.so
+*.o
+.ninja_deps
+.ninja_log
+build.ninja
+
+# Generated root-level diagnostics and cleanup reports
+/log_output.txt
+/eval_results.txt
+/image.png
+/gt_image.png
+/cleanup_deleted_artifacts_manifest.tsv
+/imgui.ini
+
+# Local experiment orchestration tools (kept in the working copy, not published)
+/scripts/eval_bmvs_chamfer_by_iter_all.sh
+/scripts/profile_backward_atomics.py
+/scripts/profile_hit_distribution.py
+/scripts/render_dtu_mesh_comparisons.py
+/scripts/run_optuna_grpc_proxy.py
+/scripts/run_tnt_best_six_scenes.py
+/scripts/run_tnt_fscore_campaign.py
+/scripts/run_tnt_optuna_barn_30k.py
+/scripts/run_tnt_optuna_barn_phase2.py
+/scripts/run_tnt_optuna_curve_search.py
+/scripts/run_tnt_optuna_phase2.py
+/scripts/run_tnt_optuna_search.py
+/scripts/run_tnt_optuna_three_scenes.py
+/scripts/run_tnt_trial46_six_scenes.py
+/scripts/summarize_bmvs_chamfer_by_iter.py
+/scripts/sweep_tcnn_background_chamfer.py
+/scripts/watch_tnt_raw_meshes.py
+/tests/test_tnt_campaign_tools.py
+
+# Local archived configurations (kept outside the published source tree)
+/configs/old_confis/
+
+# Untested legacy Mip-NeRF 360 launcher (kept locally)
+/mip_nerf360.sh
+
+# Local interactive convenience launcher
+/run_bmvs_interactive.sh
