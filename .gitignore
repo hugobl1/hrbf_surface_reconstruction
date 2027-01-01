@@ -14,6 +14,10 @@ dataset/
 /bmvs_pcd.zip
 /hermite_dtu_v1.tar.zst
 /hermite_bmvs_v1.tar.zst
+/hermite_tnt_v1.tar.zst
+/nerf_synthetic.zip
+/hermite_*_ply.tar.zst
+/demo/*.ply
 
 # Local credentials and environment overrides
 /.aws/
