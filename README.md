@@ -3,7 +3,7 @@
 **CVPR 2026** · Hugo Blanc · Jean-Emmanuel Deschaud · Alexis Paljic<br>
 Centre for Robotics, Mines Paris–PSL, PSL University, Paris, France
 
-[Paper (PDF)](https://openaccess.thecvf.com/content/CVPR2026/papers/Blanc_Hermite_Radial_Basis_Function_for_Surface_Reconstruction_via_Differentiable_Rendering_CVPR_2026_paper.pdf) · [DOI](https://doi.org/10.1109/CVPR54509.2026.01436) · [Pretrained models](https://github.com/hugobl1/hrbf_surface_reconstruction/releases/tag/models-v1.0) · [Interactive demo](#interactive-demo) · [Installation](#installation)
+[Project Page](https://hugobl1.github.io/hrbf_surface_reconstruction/) · [Paper (PDF)](https://openaccess.thecvf.com/content/CVPR2026/papers/Blanc_Hermite_Radial_Basis_Function_for_Surface_Reconstruction_via_Differentiable_Rendering_CVPR_2026_paper.pdf) · [DOI](https://doi.org/10.1109/CVPR54509.2026.01436) · [Pretrained models](https://github.com/hugobl1/hrbf_surface_reconstruction/releases/tag/models-v1.0) · [Interactive demo](#interactive-demo) · [Installation](#installation)
 
 **DiffHRBF** reconstructs a surface and its view-dependent appearance from images with
 known camera poses. Differentiable rendering lets us optimize a Hermite radial
